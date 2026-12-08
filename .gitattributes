@@ -1,0 +1,4 @@
+# LF everywhere. A CRLF shebang is "bad interpreter" on Linux and macOS.
+* text=auto eol=lf
+# Except the Windows launcher, which needs CRLF.
+*.bat text eol=crlf

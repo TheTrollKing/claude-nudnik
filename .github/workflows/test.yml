@@ -1,0 +1,55 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.8", "3.13"]
+        exclude:
+          # macos-latest is Apple silicon (arm64), which has no current Python 3.8 build.
+          # Linux and Windows still test the 3.8 floor.
+          - os: macos-latest
+            python: "3.8"
+          # ubuntu-latest is Ubuntu 26.04, which has no Python 3.8 build either, so 3.8 runs on
+          # the newest Ubuntu that has one.
+          - os: ubuntu-latest
+            python: "3.8"
+        include:
+          - os: ubuntu-24.04
+            python: "3.8"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      # The tests are plain scripts. None needs a display or a Claude Code install: each one
+      # sandboxes its state in a temp directory, and the UI module is imported but never shown,
+      # so tkinter only has to import, which it does in setup-python's builds.
+      - name: Run the tests
+        shell: bash
+        run: |
+          python --version
+          for t in tests/test_*.py; do
+            echo "::group::$t"
+            if ! python "$t"; then
+              echo "::endgroup::"
+              echo "::error file=$t::$t failed"
+              exit 1
+            fi
+            echo "::endgroup::"
+          done

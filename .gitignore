@@ -1,0 +1,30 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+.venv/
+.pytest_cache/
+
+# Editors and operating systems.
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local, per-machine files.
+*.log
+.env
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Preview written by tools/make-icon.py. The icon itself ships in src/claude_nudnik/icon.py.
+tools/icon-preview.png
+
+# Session registry written by the registration hook. Contains per-session messaging
+# tokens. It lives in ~/.claude-nudnik, never here, but this is belt and braces.
+registry/
+state.json
+addresses.json
+# The app's log of sent messages, in plain text. Also in ~/.claude-nudnik, never here.
+messages.json
