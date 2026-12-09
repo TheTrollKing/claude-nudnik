@@ -475,6 +475,15 @@ The app itself does not.
 The full story, with the measurements behind each decision, is in
 [docs/how-it-works.md](docs/how-it-works.md).
 
+## Questions, ideas and bugs
+
+- **Questions, ideas, or a setup you want to show:** start a thread in
+  [Discussions](https://github.com/TheTrollKing/claude-nudnik/discussions).
+- **Bugs:** open an [issue](https://github.com/TheTrollKing/claude-nudnik/issues). Say which
+  operating system, Python version and Claude Code version you use, and what the app shows: the
+  status bar, or the reason beside a disabled Send button.
+- **Security problems:** report them privately, not in an issue. See [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
